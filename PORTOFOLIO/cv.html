@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nugroho CV</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Poppins',sans-serif;
+background:#f5f5f5;
+margin:0;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+nav a{
+margin-left:20px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+nav a:hover{
+color:#00bcd4;
+}
+
+.cv-container{
+background:white;
+max-width:900px;
+margin:60px auto;
+padding:40px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+h1{
+margin-bottom:5px;
+}
+
+h2{
+margin-top:30px;
+color:#00bcd4;
+}
+
+ul{
+padding-left:20px;
+}
+
+.download-btn{
+margin-top:30px;
+padding:12px 25px;
+background:#00bcd4;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo"><b>Haryansyah Dwi Nugroho</b></div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="index.html#about">About</a>
+<a href="index.html#skills">Skills</a>
+<a href="index.html#projects">Projects</a>
+<a href="cv.html">CV</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+
+</header>
+
+
+<div class="cv-container" id="cvContent">
+
+<h1>Haryansyah Dwi Nugroho</h1>
+<p>Informatics Engineering Student</p>
+
+<h2>Profile</h2>
+<p>
+Saya mahasiswa aktif program studi Teknik Informatika di
+Universitas Ahmad Dahlan Yogyakarta yang memiliki minat
+dalam bidang web development, software development,
+dan teknologi digital.
+</p>
+
+<h2>Education</h2>
+<p>
+Universitas Ahmad Dahlan – Teknik Informatika  
+2023 – Sekarang
+</p>
+
+<h2>Skills</h2>
+
+<ul>
+<li>HTML</li>
+<li>CSS</li>
+<li>JavaScript</li>
+<li>Programming Logic</li>
+</ul>
+
+<h2>Projects</h2>
+
+<ul>
+<li>Personal Portfolio Website</li>
+<li>Academic Programming Projects</li>
+</ul>
+
+<h2>Contact</h2>
+
+<p>Email : nugroho@email.com</p>
+<p>Instagram : @username</p>
+<p>LinkedIn : linkedin.com/in/username</p>
+
+<button class="download-btn" onclick="downloadCV()">Download PDF CV</button>
+
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+
+function downloadCV(){
+
+const { jsPDF } = window.jspdf;
+
+const doc = new jsPDF();
+
+const text = document.getElementById("cvContent").innerText;
+
+const splitText = doc.splitTextToSize(text, 180);
+
+doc.text(splitText, 10, 10);
+
+doc.save("CV-Nugroho.pdf");
+
+}
+
+</script>
+
+</body>
+
+</html>
